@@ -1,0 +1,1 @@
+[{"id":"INV-001","qor":0.4,"text":"Demo invoice: hosting credit","to":"qor1z665dlh7lmuafx82gxzcg50nywwl934gsljfn6"},{"id":"INV-002","qor":5,"text":"Demo invoice: oversized request that the chain must refuse","to":"qor1z665dlh7lmuafx82gxzcg50nywwl934gsljfn6"},{"id":"INV-003","qor":0.3,"text":"Demo invoice: monitoring credit","to":"qor1z665dlh7lmuafx82gxzcg50nywwl934gsljfn6"}]
