@@ -82,8 +82,28 @@ are never printed or committed. Every action appends a line to
 
 ## Demo evidence
 
-Transaction hashes from the testnet run are recorded in the demo video and
-in `receipts.jsonl` during the run. Explorer: https://explore.qore.network
+Testnet run on `qorechain-diana`, 1 Dec 2026. Every transaction below was
+verified through the public testnet REST API (`api-testnet.qore.host`):
+delivered transactions returned code 0, and refused executions returned
+code 0 with an `abstractaccount_execution_failed` event naming the reason.
+Explorer: https://explore.qore.network
+
+| Step | Transaction | Result |
+| --- | --- | --- |
+| Register owner ML-DSA-87 key | `2993B94727C8011AE8AD4DC4AE0BF84EE6A28BE61F50A1F0B0EA9D55B49288BE` | code 0 |
+| Register gas wallet ML-DSA-87 key | `A74FDA31AF2A88EA8A8BB87A8D78CE8DB0C0297977F21D48E777D0F2C9CE10C4` | code 0 |
+| Link agent (send only, 1 QOR per payment, 3 QOR per day, 24 h) | `D3E7AD0CA3E77AC6F2B3EBCB99F32355819DC000BC195CDE40A3FBFFB4BECF85` | code 0, hybrid ML-DSA-87 verified |
+| INV-001, 0.4 QOR to the allowlisted recipient | `27C546E922C83A1FA917F30A945955765FAB6D90071FA7F8B31911356325603C` | paid, code 0 |
+| INV-002, 5 QOR (above the per-payment limit) | `ADABCCAE565A0FDFD7D22AFAE4637BD16C1BE2DCD640CFEBB809B3FC49C3991B` | refused by the chain: per-tx limit 1000000uqor exceeded |
+| INV-003, 0.3 QOR to the allowlisted recipient | `781F1F38802DC5CFAB8D14B23B75835B864372F9F772A90010967122F1F96C7B` | paid, code 0 |
+| Drill: compromised agent attempts 50 QOR | `62F377E26AF54D08A3F5C8DD84171222127F27446D80AE2A99E880BF15823FDF` | refused by the chain: per-tx limit exceeded |
+| Revoke the agent key (one owner transaction) | `767B7DF11D94A036CE1900EC752FDBD1C629424373E9B327C22C1F1A0E084480` | code 0, hybrid ML-DSA-87 verified |
+| Payment attempt after revocation | `5ACD0C28780AB7502B17807FB53BCE35E350940652F93CE3EBF1A04E29A10070` | refused, code 10: linked key is unbound or revoked |
+
+A payment to a non-allowlisted recipient was also refused by the local
+allowlist gate before any transaction was sent. After the run the recipient
+held exactly 0.7 QOR (INV-001 + INV-003); the refused payments moved no
+funds.
 
 ## Credits
 
